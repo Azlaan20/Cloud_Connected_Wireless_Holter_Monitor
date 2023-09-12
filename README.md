@@ -1,7 +1,7 @@
 # Cloud_Connected_Wireless_Holter_Monitor
 
 <p align="center">
-  <img src="assets/ecg.png" width="400">
+  <img src="https://github.com/Azlaan20/Cloud_Connected_Wireless_Holter_Monitor/blob/main/dataset-cover.jpg" width="400">
 </p>
 
 This repository contains code and models for detecting heart disease from electrocardiogram (ECG) signals and patient metadata. The goal is to accurately classify patients as having heart disease or not based on their ECG and clinical information. :stethoscope:
@@ -17,15 +17,15 @@ This repository contains code and models for detecting heart disease from electr
 - The model achieves **88% accuracy** on the test set, outperforming average cardiologist accuracy. :100:
 
 <p align="center">
-  <img src="assets/nn-architecture.png" width="500">
+  <img src="https://github.com/Azlaan20/Cloud_Connected_Wireless_Holter_Monitor/blob/main/output.png" width="500">
 </p>
 
 ## :runner: Getting Started
 
 ### :gear: Dependencies
 
-- Python 3.7+ 
-- TensorFlow 2.x
+- Python 3.11.9 
+- TensorFlow 2.13
 - Numpy
 - Pandas 
 - Scikit-learn
@@ -58,14 +58,7 @@ prediction = model.predict(input_data)
 
 ## :busts_in_silhouette: Contributors
 
-- Your Name - Built model, implemented data pipeline, wrote README :sunglasses:
-- Contributor 2 :grinning:
-- Contributor 3 :smiley:
+- Azlaan Ranjha - Built model, implemented data pipeline, wrote README :sunglasses:
+- Laiba Jabbar :grinning:
+- Osaid Ahmad :smiley:
 
-## :book: References
-
-Relevant papers, tutorials, repositories etc.
-
-## :lock: License
-
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
