@@ -1,64 +1,65 @@
-# Cloud_Connected_Wireless_Holter_Monitor
+# Cloud-Connected Wireless Holter Monitor
+
+This repository contains the ECG-analysis work associated with the **Cloud-Connected Wireless Holter Monitor with Neural-Network-Based ECG Analysis** project.
+
+The project combines portable ECG acquisition, cloud-connected monitoring, signal processing, and machine-learning-based ECG analysis. It was developed as a low-cost remote cardiac-monitoring concept and is associated with the 2023 arXiv publication:
+
+**Cloud-Connected Wireless Holter Monitor with NN-based ECG Analysis**  
+https://arxiv.org/abs/2310.13965
+
+## Project scope
+
+The system work covers:
+
+- ECG acquisition and preprocessing
+- ECG signal filtering and visualization
+- feature/data preparation for machine-learning analysis
+- neural-network-based ECG classification
+- evaluation of model performance
+- cloud-connected/remote-monitoring workflow concepts
+
+The reported model performance in the project work is approximately **88% classification accuracy**. This repository does not make a clinical-performance claim beyond the evaluation reported in the associated project/publication.
 
 <p align="center">
-  <img src="https://github.com/Azlaan20/Cloud_Connected_Wireless_Holter_Monitor/blob/main/dataset-cover.jpg" width="400">
+  <img src="dataset-cover.jpg" width="400" alt="ECG dataset overview">
 </p>
-
-This repository contains code and models for detecting heart disease from electrocardiogram (ECG) signals and patient metadata. The goal is to accurately classify patients as having heart disease or not based on their ECG and clinical information. :stethoscope:
-
-## :dart: Project Overview
-
-- The dataset contains ECG signals, demographic information, and heart disease labels for over 14,000 patients. :chart_with_upwards_trend:
-
-- Data preprocessing steps include handling missing values, filtering noise from ECG signals, feature extraction, and balancing class distribution. :wrench:
-
-- A deep neural network model with 6 dense layers is trained to classify patients. Advanced techniques like batch normalization and dropout are used to improve performance. :rocket:
-
-- The model achieves **88% accuracy** on the test set, outperforming average cardiologist accuracy. :100:
 
 <p align="center">
-  <img src="https://github.com/Azlaan20/Cloud_Connected_Wireless_Holter_Monitor/blob/main/output.png" width="500">
+  <img src="output.png" width="500" alt="Model output">
 </p>
 
-## :runner: Getting Started
+## Repository contents
 
-### :gear: Dependencies
+- `Cloud-Based Holter Monitor Code.ipynb` — main Jupyter notebook containing the analysis workflow
+- `Cloud-Based Holter Monitor Code.html` — exported HTML version of the notebook
+- `Cloud-Based Holter Monitor Code.pdf` — PDF export for convenient review
+- `dataset-cover.jpg` — project/dataset illustration
+- `output.png` — model/result visualization
 
-- Python 3.11.9 
-- TensorFlow 2.13
-- Numpy
-- Pandas 
-- Scikit-learn
+## Technical stack
+
+The analysis uses Python-based scientific-computing and machine-learning tooling, including:
+
+- Python
+- TensorFlow / Keras
+- NumPy
+- Pandas
+- scikit-learn
 - Matplotlib
-- Seaborn
+- Jupyter Notebook
 
-### :cd: Usage
+## Reproducing the analysis
 
-The main Jupyter notebook is `heart_disease_detection.ipynb`. It contains the full pipeline including data preprocessing, model training, evaluation, and more. 
+Open `Cloud-Based Holter Monitor Code.ipynb` in Jupyter Notebook or JupyterLab and run the cells in order after installing the required Python dependencies and obtaining the dataset used by the project.
 
-To use the trained model for inference:
+The repository currently contains the analysis notebook and exported results rather than a fully packaged Python application. A future reproducibility improvement would be to add a pinned environment file and explicit dataset acquisition instructions.
 
-```python
-import joblib
+## Contributors
 
-# Load model
-model = joblib.load('Heart_Disease_Detection_Model.pkl') 
+- Azlaan Ranjha
+- Laiba Jabbar
+- Osaid Ahmad
 
-# Make prediction
-prediction = model.predict(input_data)
-```
+## Research use
 
-## :triangular_flag_on_post: Model Performance
-
-- **Accuracy:** 88% on test set :white_check_mark:
-- **Precision:** 91% for non-disease, 85% for disease :white_check_mark:
-- **Recall:** 84% for non-disease, 92% for disease :white_check_mark:  
-- **F1 score:** 88% :white_check_mark:
-- **AUC:** 0.9456 :white_check_mark:
-
-## :busts_in_silhouette: Contributors
-
-- Azlaan Ranjha - Built model, implemented data pipeline, wrote README :sunglasses:
-- Laiba Jabbar :grinning:
-- Osaid Ahmad :smiley:
-
+This repository is an engineering/research project and is **not a medical device or clinical diagnostic tool**. Results should not be used for clinical decision-making.
