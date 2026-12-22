@@ -1,58 +1,84 @@
 # Cloud-Connected Wireless Holter Monitor: ECG heartbeat classification
 
-A neural network and a Random Forest that sort single ECG heartbeats into normal and abnormal. This is the code behind our 2023 preprint ([arXiv:2310.13965](https://arxiv.org/abs/2310.13965)), corrected in December 2026.
+[![CI](https://github.com/Azlaan20/Cloud_Connected_Wireless_Holter_Monitor/actions/workflows/ci.yml/badge.svg)](https://github.com/Azlaan20/Cloud_Connected_Wireless_Holter_Monitor/actions/workflows/ci.yml)
+
+A small neural network that sorts single ECG heartbeats into normal and abnormal. I started it in 2023 for our preprint on a wireless Holter monitor ([arXiv:2310.13965](https://arxiv.org/abs/2310.13965)). In December 2026 I corrected its errors, replaced the oversized network and tested it more strictly.
 
 <p align="center">
-  <img src="confusion_matrix_test.png" width="560" alt="Confusion matrix of the neural network on the test data">
+  <img src="results/confusion_matrix.png" width="430" alt="Confusion matrix of the neural network in the strict test">
 </p>
 
 ## Results
 
-Same test set for both models: 4364 real heartbeats, not used in training.
+Balanced accuracy, which counts both classes equally. Always guessing "abnormal" gives 50 %.
 
-| Model | Accuracy | Balanced accuracy | AUC |
+| Test (balanced accuracy) | Neural network, training data | Neural network, test data (95 % interval) | Random Forest, test data |
 |---|---|---|---|
-| Always guessing "abnormal" | 72.2 % | 50.0 % | 0.5 |
-| Neural network (6 dense layers) | 93.8 % | 94.2 % | 0.987 |
-| Random Forest | 96.6 % | 96.2 % | 0.992 |
+| Random split (easiest) | 99.5 % | **98.7 %** (98.2 to 99.1) | 96.2 % |
+| Strict: lookalike heartbeats kept together, 400 groups | 99.4 % | **98.1 %** (96.9 to 99.0) | 95.0 % |
+| Hard: only 50 coarse groups | 99.5 % | **93.2 %** (88.6 to 96.6) | 87.6 % |
 
-**These values are probably too good.** The data has no patient numbers, so heartbeats of one patient can be in both training and test set. Expect lower values for new patients.
+**What this means for new patients:** the public files hold no patient numbers, so none of these tests is a true test on new patients. The scores fall as the test data looks less like the training data. For new patients, expect the level of the hard test or lower.
 
-## What was corrected
+In the hard test, the network finds 96.3 % of the abnormal heartbeats and raises a false alarm for 9.9 % of the normal ones. Two more random seeds gave 97.6 % and 98.0 % in the strict test, and 93.4 % and 93.9 % in the hard test.
 
-The structure, the network and its training settings are from 2023. These errors were fixed:
+## How it works
 
-1. A health survey of other people was joined to the heartbeats. It is removed.
-2. The label column was among the inputs.
-3. The filter ran across different heartbeats. It now runs along each one, with the correct sampling rate of 125 Hz.
-4. The features were calculated over all heartbeats at once. They are now calculated per heartbeat.
-5. SMOTE and scaling came before the split. They now use the training data only.
-6. The class names in the confusion matrices were swapped.
+1. **Clean:** remove duplicates and check the files.
+2. **Filter:** 50 Hz Butterworth low-pass along each heartbeat, without phase shift.
+3. **Describe:** seven spectral and statistical features per heartbeat.
+4. **Split:** group lookalike heartbeats without using the labels, then keep each group on one side.
+5. **Balance:** SMOTE on the training data only.
+6. **Train:** three small convolution layers for the waveform, joined with the features. About 30,000 weights, with dropout, L2 regularization and early stopping.
+7. **Compare:** a Random Forest on the same data.
 
-The results of the 2023 version and its comparison with cardiologists are no longer valid. The untouched version is in `original_2023`.
+<p align="center">
+  <img src="results/learning_curve.png" width="520" alt="Training and validation loss fall together">
+</p>
 
-## Data
-
-`ptbdb_normal.csv` and `ptbdb_abnormal.csv` from the Kaggle ECG Heartbeat Categorization Dataset, which is based on the PTB Diagnostic ECG Database. After removing duplicates: 14,545 heartbeats with 187 samples each. The files are not included. Put them next to the notebook.
+The settings were chosen by cross-validation inside the training data of the strict test.
 
 ## Usage
 
+Python 3.11 or newer. Put the two data files into `data/` first, see [data/README.md](data/README.md).
+
 ```
-pip install tensorflow scikit-learn imbalanced-learn pandas scipy matplotlib seaborn joblib
+pip install .
+holter-ecg train
+holter-ecg predict beats.csv
 ```
 
-Then run `Cloud-Based Holter Monitor Code.ipynb` from top to bottom. It takes about 7 minutes on two CPU cores.
+`train` runs all three tests in about 8 minutes on two CPU cores and saves the network to `model/`. `predict` expects 187 samples per row at 125 Hz, scaled from 0 to 1 and starting at the R peak, like the training data.
+
+The notebook [ECG_Heartbeat_Classification.ipynb](notebooks/ECG_Heartbeat_Classification.ipynb) explains every step with plots. Tests: `pip install ".[dev]"`, then `pytest`.
+
+## What was wrong in 2023
+
+| Error | Now |
+|---|---|
+| A health survey of other people was joined to the heartbeats | Removed |
+| The label column was among the inputs | Removed |
+| The filter ran across different heartbeats, with a wrong sampling rate | Runs along each heartbeat at 125 Hz |
+| Features were calculated over all heartbeats at once | Calculated per heartbeat |
+| SMOTE and scaling came before the split | Fitted on the training data only |
+| 2.9 million weights for about 10,000 heartbeats | About 30,000 weights |
+
+The accuracy in the 2023 preprint and its comparison with cardiologists are therefore no longer valid. The untouched notebook is in [original_2023](original_2023).
 
 ## Limits
 
-- One dataset, one random split, no patient-level test.
-- Not a diagnosis and not a medical device.
-- The model was not part of the 2025 Holter monitor hardware.
+- One public data source and no patient numbers. The next step is a test on data with patient numbers, such as PTB-XL.
+- The zeros at the end of each row show how long the heartbeat was, and so the heart rate. The network may partly use that.
+- Not tested on recordings from our own Holter hardware.
+- A study project. Not a medical device and not for diagnosis.
 
 ## Contributors
 
-- Azlaan Ranjha: model, data pipeline, README
-- Laiba Jabbar
-- Osaid Ahmed
+- Azlaan Ranjha: code, model, documentation
+- Laiba Jabbar and Osaid Ahmed: co-authors of the 2023 preprint
 
-AI-assisted programming tools were used for the 2026 corrections.
+AI-assisted programming tools were used for the 2026 version.
+
+## License
+
+Code: MIT, see [LICENSE](LICENSE). The data keeps the licence of its source.

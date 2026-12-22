@@ -1,0 +1,212 @@
+{
+  "random_split": {
+    "beats": {
+      "train": 9545,
+      "validation": 1364,
+      "test": 3636
+    },
+    "always_abnormal_accuracy": 0.721947194719472,
+    "network_weights": 29905,
+    "epochs_trained": 60,
+    "random_forest": {
+      "train": {
+        "accuracy": 1.0,
+        "balanced_accuracy": 1.0,
+        "sensitivity": 1.0,
+        "specificity": 1.0,
+        "auc": 1.0,
+        "brier": 0.004403567312729177,
+        "true_abnormal": 6890,
+        "missed_abnormal": 0,
+        "false_alarm": 0,
+        "true_normal": 2655
+      },
+      "test": {
+        "accuracy": 0.9658965896589659,
+        "balanced_accuracy": 0.9617849371202487,
+        "sensitivity": 0.971047619047619,
+        "specificity": 0.9525222551928784,
+        "auc": 0.9948166360510573,
+        "brier": 0.03450229647964796,
+        "true_abnormal": 2549,
+        "missed_abnormal": 76,
+        "false_alarm": 48,
+        "true_normal": 963
+      },
+      "test_interval_95": [
+        0.9547990126457871,
+        0.9691844748226186
+      ]
+    },
+    "neural_network": {
+      "train": {
+        "accuracy": 0.995495023572551,
+        "balanced_accuracy": 0.9947959459791886,
+        "sensitivity": 0.9963715529753265,
+        "specificity": 0.9932203389830508,
+        "auc": 0.9997433984130498,
+        "brier": 0.0038961160055090713,
+        "true_abnormal": 6865,
+        "missed_abnormal": 25,
+        "false_alarm": 18,
+        "true_normal": 2637
+      },
+      "test": {
+        "accuracy": 0.9881738173817382,
+        "balanced_accuracy": 0.9869441853892893,
+        "sensitivity": 0.9897142857142858,
+        "specificity": 0.9841740850642928,
+        "auc": 0.9982062079035372,
+        "brier": 0.008836419438809365,
+        "true_abnormal": 2598,
+        "missed_abnormal": 27,
+        "false_alarm": 16,
+        "true_normal": 995
+      },
+      "test_interval_95": [
+        0.982206269745379,
+        0.9913822120317874
+      ]
+    }
+  },
+  "strict_split": {
+    "beats": {
+      "train": 9496,
+      "validation": 1419,
+      "test": 3630
+    },
+    "always_abnormal_accuracy": 0.721763085399449,
+    "network_weights": 29905,
+    "epochs_trained": 52,
+    "random_forest": {
+      "train": {
+        "accuracy": 1.0,
+        "balanced_accuracy": 1.0,
+        "sensitivity": 1.0,
+        "specificity": 1.0,
+        "auc": 1.0,
+        "brier": 0.004116148904802022,
+        "true_abnormal": 6866,
+        "missed_abnormal": 0,
+        "false_alarm": 0,
+        "true_normal": 2630
+      },
+      "test": {
+        "accuracy": 0.9614325068870524,
+        "balanced_accuracy": 0.9495540775451592,
+        "sensitivity": 0.9763358778625955,
+        "specificity": 0.9227722772277228,
+        "auc": 0.987368868566246,
+        "brier": 0.04232126033057851,
+        "true_abnormal": 2558,
+        "missed_abnormal": 62,
+        "false_alarm": 78,
+        "true_normal": 932
+      },
+      "test_interval_95": [
+        0.9335059550145248,
+        0.9624242548047123
+      ]
+    },
+    "neural_network": {
+      "train": {
+        "accuracy": 0.9953664700926707,
+        "balanced_accuracy": 0.9943326846676022,
+        "sensitivity": 0.9966501602097291,
+        "specificity": 0.9920152091254753,
+        "auc": 0.9997117000173888,
+        "brier": 0.004216113671574109,
+        "true_abnormal": 6843,
+        "missed_abnormal": 23,
+        "false_alarm": 21,
+        "true_normal": 2609
+      },
+      "test": {
+        "accuracy": 0.9848484848484849,
+        "balanced_accuracy": 0.9806817322953669,
+        "sensitivity": 0.9900763358778626,
+        "specificity": 0.9712871287128713,
+        "auc": 0.9958742725417579,
+        "brier": 0.013043417869485872,
+        "true_abnormal": 2594,
+        "missed_abnormal": 26,
+        "false_alarm": 29,
+        "true_normal": 981
+      },
+      "test_interval_95": [
+        0.9688017968486581,
+        0.9896804734907116
+      ]
+    }
+  },
+  "hard_split": {
+    "beats": {
+      "train": 9418,
+      "validation": 1294,
+      "test": 3833
+    },
+    "always_abnormal_accuracy": 0.716149230367858,
+    "network_weights": 29905,
+    "epochs_trained": 60,
+    "random_forest": {
+      "train": {
+        "accuracy": 1.0,
+        "balanced_accuracy": 1.0,
+        "sensitivity": 1.0,
+        "specificity": 1.0,
+        "auc": 1.0,
+        "brier": 0.0037276889997876414,
+        "true_abnormal": 6789,
+        "missed_abnormal": 0,
+        "false_alarm": 0,
+        "true_normal": 2629
+      },
+      "test": {
+        "accuracy": 0.9006000521784503,
+        "balanced_accuracy": 0.8759514290688953,
+        "sensitivity": 0.9329690346083789,
+        "specificity": 0.8189338235294118,
+        "auc": 0.9601956766313082,
+        "brier": 0.07058877511087921,
+        "true_abnormal": 2561,
+        "missed_abnormal": 184,
+        "false_alarm": 197,
+        "true_normal": 891
+      },
+      "test_interval_95": [
+        0.7821492451681765,
+        0.9296049287058252
+      ]
+    },
+    "neural_network": {
+      "train": {
+        "accuracy": 0.995009556169038,
+        "balanced_accuracy": 0.9945573750211575,
+        "sensitivity": 0.9955810870525851,
+        "specificity": 0.9935336629897299,
+        "auc": 0.9997391905696689,
+        "brier": 0.004325161360641901,
+        "true_abnormal": 6759,
+        "missed_abnormal": 30,
+        "false_alarm": 17,
+        "true_normal": 2612
+      },
+      "test": {
+        "accuracy": 0.9452126271849726,
+        "balanced_accuracy": 0.9317884120861459,
+        "sensitivity": 0.9628415300546448,
+        "specificity": 0.9007352941176471,
+        "auc": 0.9824128763527269,
+        "brier": 0.04322781831060515,
+        "true_abnormal": 2643,
+        "missed_abnormal": 102,
+        "false_alarm": 108,
+        "true_normal": 980
+      },
+      "test_interval_95": [
+        0.8857294496140695,
+        0.9659415626038752
+      ]
+    }
+  }
+}

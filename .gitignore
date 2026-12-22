@@ -1,0 +1,9 @@
+data/*.csv
+model/
+*.log
+__pycache__/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.coverage
+.ipynb_checkpoints/
