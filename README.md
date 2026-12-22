@@ -1,64 +1,58 @@
-# Cloud_Connected_Wireless_Holter_Monitor
+# Cloud-Connected Wireless Holter Monitor: ECG heartbeat classification
+
+A neural network and a Random Forest that sort single ECG heartbeats into normal and abnormal. This is the code behind our 2023 preprint ([arXiv:2310.13965](https://arxiv.org/abs/2310.13965)), corrected in December 2026.
 
 <p align="center">
-  <img src="https://github.com/Azlaan20/Cloud_Connected_Wireless_Holter_Monitor/blob/main/dataset-cover.jpg" width="400">
+  <img src="confusion_matrix_test.png" width="560" alt="Confusion matrix of the neural network on the test data">
 </p>
 
-This repository contains code and models for detecting heart disease from electrocardiogram (ECG) signals and patient metadata. The goal is to accurately classify patients as having heart disease or not based on their ECG and clinical information. :stethoscope:
+## Results
 
-## :dart: Project Overview
+Same test set for both models: 4364 real heartbeats, not used in training.
 
-- The dataset contains ECG signals, demographic information, and heart disease labels for over 14,000 patients. :chart_with_upwards_trend:
+| Model | Accuracy | Balanced accuracy | AUC |
+|---|---|---|---|
+| Always guessing "abnormal" | 72.2 % | 50.0 % | 0.5 |
+| Neural network (6 dense layers) | 93.8 % | 94.2 % | 0.987 |
+| Random Forest | 96.6 % | 96.2 % | 0.992 |
 
-- Data preprocessing steps include handling missing values, filtering noise from ECG signals, feature extraction, and balancing class distribution. :wrench:
+**These values are probably too good.** The data has no patient numbers, so heartbeats of one patient can be in both training and test set. Expect lower values for new patients.
 
-- A deep neural network model with 6 dense layers is trained to classify patients. Advanced techniques like batch normalization and dropout are used to improve performance. :rocket:
+## What was corrected
 
-- The model achieves **88% accuracy** on the test set, outperforming average cardiologist accuracy. :100:
+The structure, the network and its training settings are from 2023. These errors were fixed:
 
-<p align="center">
-  <img src="https://github.com/Azlaan20/Cloud_Connected_Wireless_Holter_Monitor/blob/main/output.png" width="500">
-</p>
+1. A health survey of other people was joined to the heartbeats. It is removed.
+2. The label column was among the inputs.
+3. The filter ran across different heartbeats. It now runs along each one, with the correct sampling rate of 125 Hz.
+4. The features were calculated over all heartbeats at once. They are now calculated per heartbeat.
+5. SMOTE and scaling came before the split. They now use the training data only.
+6. The class names in the confusion matrices were swapped.
 
-## :runner: Getting Started
+The results of the 2023 version and its comparison with cardiologists are no longer valid. The untouched version is in `original_2023`.
 
-### :gear: Dependencies
+## Data
 
-- Python 3.11.9 
-- TensorFlow 2.13
-- Numpy
-- Pandas 
-- Scikit-learn
-- Matplotlib
-- Seaborn
+`ptbdb_normal.csv` and `ptbdb_abnormal.csv` from the Kaggle ECG Heartbeat Categorization Dataset, which is based on the PTB Diagnostic ECG Database. After removing duplicates: 14,545 heartbeats with 187 samples each. The files are not included. Put them next to the notebook.
 
-### :cd: Usage
+## Usage
 
-The main Jupyter notebook is `heart_disease_detection.ipynb`. It contains the full pipeline including data preprocessing, model training, evaluation, and more. 
-
-To use the trained model for inference:
-
-```python
-import joblib
-
-# Load model
-model = joblib.load('Heart_Disease_Detection_Model.pkl') 
-
-# Make prediction
-prediction = model.predict(input_data)
+```
+pip install tensorflow scikit-learn imbalanced-learn pandas scipy matplotlib seaborn joblib
 ```
 
-## :triangular_flag_on_post: Model Performance
+Then run `Cloud-Based Holter Monitor Code.ipynb` from top to bottom. It takes about 7 minutes on two CPU cores.
 
-- **Accuracy:** 88% on test set :white_check_mark:
-- **Precision:** 91% for non-disease, 85% for disease :white_check_mark:
-- **Recall:** 84% for non-disease, 92% for disease :white_check_mark:  
-- **F1 score:** 88% :white_check_mark:
-- **AUC:** 0.9456 :white_check_mark:
+## Limits
 
-## :busts_in_silhouette: Contributors
+- One dataset, one random split, no patient-level test.
+- Not a diagnosis and not a medical device.
+- The model was not part of the 2025 Holter monitor hardware.
 
-- Azlaan Ranjha - Built model, implemented data pipeline, wrote README :sunglasses:
-- Laiba Jabbar :grinning:
-- Osaid Ahmad :smiley:
+## Contributors
 
+- Azlaan Ranjha: model, data pipeline, README
+- Laiba Jabbar
+- Osaid Ahmed
+
+AI-assisted programming tools were used for the 2026 corrections.
