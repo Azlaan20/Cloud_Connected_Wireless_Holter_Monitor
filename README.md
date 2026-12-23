@@ -8,6 +8,16 @@ A small neural network that sorts single ECG heartbeats into normal and abnormal
   <img src="results/confusion_matrix.png" width="430" alt="Confusion matrix of the neural network in the strict test">
 </p>
 
+## At a glance
+
+| | |
+|---|---|
+| **Goal** | Sort single ECG heartbeats into normal and abnormal |
+| **My role** | Wrote the first version in 2023, corrected and rebuilt it in 2026 with AI-assisted programming tools |
+| **Result** | 98.1 % balanced accuracy with similar heartbeats kept together, 93.2 % in a harder test. Expect lower values for new patients |
+| **What I learned** | A much smaller network and a fair data split that exposes overfitting |
+| **Technology stack** | Python, TensorFlow, scikit-learn, GitHub Actions |
+
 ## Results
 
 Balanced accuracy, which counts both classes equally. Always guessing "abnormal" gives 50 %.
