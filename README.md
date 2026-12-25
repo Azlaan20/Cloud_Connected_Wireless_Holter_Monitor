@@ -87,8 +87,6 @@ The accuracy in the 2023 preprint and its comparison with cardiologists are ther
 - Azlaan Ranjha: code, model, documentation
 - Laiba Jabbar and Osaid Ahmed: co-authors of the 2023 preprint
 
-AI-assisted programming tools were used for the 2026 version.
-
 ## License
 
 Code: MIT, see [LICENSE](LICENSE). The data keeps the licence of its source.
